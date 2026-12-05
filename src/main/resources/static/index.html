@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div>
+                <h1>Employee Management System</h1>
+                <p>Manage your employees easily</p>
+            </div>
+
+            <div class="admin">Admin Panel</div>
+        </header>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="dashboard-stats">
+
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <p id="totalEmployees">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Salary</h3>
+                <p id="totalSalary">₹0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Departments</h3>
+                <p id="totalDepartments">0</p>
+            </div>
+
+        </section>
+
+        <!-- ADD EMPLOYEE -->
+        <section class="form-section">
+
+            <h2>Add New Employee</h2>
+
+            <form id="employeeForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Employee Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="department"
+                    placeholder="Department"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="salary"
+                    placeholder="Salary"
+                    min="0"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="joiningDate"
+                    required
+                >
+
+                <button type="submit">Add Employee</button>
+
+            </form>
+
+        </section>
+
+        <!-- EMPLOYEE LIST -->
+        <section class="employee-section">
+
+            <h2>Employee List</h2>
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search by name, email or department..."
+            >
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Salary</th>
+                            <th>Joining Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Employee Management System | Developed using Java & Spring Boot</p>
+        </footer>
+
+    </div>
+
+
+    <!-- EDIT EMPLOYEE MODAL -->
+    <div class="modal" id="editModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Edit Employee</h2>
+
+                <button
+                    type="button"
+                    class="close-btn"
+                    id="closeModal"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="editForm">
+
+                <div class="input-group">
+                    <label for="editName">Employee Name</label>
+                    <input
+                        type="text"
+                        id="editName"
+                        placeholder="Enter employee name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="editEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="editEmail"
+                        placeholder="Enter email address"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="editDepartment">Department</label>
+                    <input
+                        type="text"
+                        id="editDepartment"
+                        placeholder="Enter department"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="editSalary">Salary</label>
+                    <input
+                        type="number"
+                        id="editSalary"
+                        placeholder="Enter salary"
+                        min="0"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="editJoiningDate">Joining Date</label>
+                    <input
+                        type="date"
+                        id="editJoiningDate"
+                        required
+                    >
+                </div>
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelEdit"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="update-btn"
+                    >
+                        Update Employee
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
